@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Website — Anuruddha</title>
+
+  <!-- INTERNAL CSS (styles.css yahi par likh diya) -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* Header */
+    .site-header {
+      background: #111;
+      padding: 15px 0;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 26px;
+      color: white;
+    }
+
+    /* Hero */
+    .hero {
+      background: #0066ff;
+      padding: 80px 0;
+      color: white;
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-block;
+      background: black;
+      color: white;
+      padding: 10px 20px;
+      margin-top: 20px;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 50px 0;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    /* Contact */
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+    }
+
+    .form-result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 50px;
+    }
+
+    /* Mobile Navigation */
+    @media (max-width: 700px) {
+      .nav {
+        display: none;
+        flex-direction: column;
+        background: black;
+        padding: 10px;
+      }
+
+      .nav.show {
+        display: block;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="site-header container">
+    <h1 class="logo">MySite</h1>
+    <button id="nav-toggle" class="nav-toggle">☰</button>
+
+    <nav id="nav" class="nav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <h2>Build something simple. Build something great.</h2>
+      <p>Start your first project with confidence.</p>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="container section">
+    <h3>About</h3>
+    <p>Hello, I am <strong>Anuruddha Pratap Singh</strong>.  
+       This is my first responsive website made using only one HTML file.</p>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="container section grid">
+    <div class="card">
+      <h4>Design</h4>
+      <p>Modern, simple, responsive UI/UX.</p>
+    </div>
+    <div class="card">
+      <h4>Development</h4>
+      <p>Clean code and fast performance.</p>
+    </div>
+    <div class="card">
+      <h4>Support</h4>
+      <p>Helping you improve over time.</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="container section">
+    <h3>Contact Me</h3>
+
+    <form id="contact-form">
+      <label>
+        Name
+        <input type="text" name="name" value="Anuruddha Pratap Singh" required />
+      </label>
+
+      <label>
+        Email
+        <input type="email" name="email" value="pratapsinghanuruddha@gmail.com" required />
+      </label>
+
+      <label>
+        Message
+        <textarea name="message" rows="4" required></textarea>
+      </label>
+
+      <button type="submit" class="btn">Send</button>
+    </form>
+
+    <p id="form-result" class="form-result"></p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>© <span id="year"></span> MySite — Built by Anuruddha.</p>
+  </footer>
+
+  <!-- INTERNAL JS (script.js yahi par likh diya) -->
+  <script>
+    // Mobile Navigation
+    document.getElementById("nav-toggle").addEventListener("click", () => {
+      document.getElementById("nav").classList.toggle("show");
+    });
+
+    // Year Auto Update
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Contact message
+    document.getElementById("contact-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("form-result").textContent =
+        "Your message has been sent!";
+    });
+  </script>
+
+</body>
+</html>
